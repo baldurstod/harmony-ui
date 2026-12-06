@@ -13,13 +13,15 @@ export interface CompoundElement {
 
 export type CreateElementChildOption = Element | ShadowRoot | string | null | undefined | CompoundElement | false;
 
-export type HarmonyEventListener = ((evt: Event) => void) |
-	((evt: MouseEvent) => void) |
-	((evt: WheelEvent) => void) |
-	((evt: PointerEvent) => void) |
-	((evt: KeyboardEvent) => void) |
-	((evt: InputEvent) => void) |
-	((evt: CustomEvent) => void);
+export type HarmonyEventListener = ((evt: Event) => void)
+	| ((evt: MouseEvent) => void)
+	| ((evt: WheelEvent) => void)
+	| ((evt: PointerEvent) => void)
+	| ((evt: KeyboardEvent) => void)
+	| ((evt: InputEvent) => void)
+	| ((evt: CustomEvent) => void)
+	| ((evt: DragEvent) => void)
+	;
 
 export type CreateElementOptions = {
 	id?: string,
@@ -60,6 +62,25 @@ export type CreateElementOptions = {
 	[key: string]: unknown,
 	[key: `$${string}`]: HarmonyEventListener | undefined,
 	[key: `@${string}`]: string,
+
+	'$drag'?: (event: DragEvent) => void
+	'$dragstart'?: (event: DragEvent) => void
+	'$dragend'?: (event: DragEvent) => void
+	'$dragover'?: (event: DragEvent) => void
+	'$dragenter'?: (event: DragEvent) => void
+	'$dragleave'?: (event: DragEvent) => void
+
+	'$mousemove'?: (event: MouseEvent) => void
+	'$mousedown'?: (event: MouseEvent) => void
+	'$mouseup'?: (event: MouseEvent) => void
+	'$mouseover'?: (event: MouseEvent) => void
+	'$mouseout'?: (event: MouseEvent) => void
+	'$mouseenter'?: (event: MouseEvent) => void
+	'$mouseleave'?: (event: MouseEvent) => void
+	'$click'?: (event: PointerEvent) => void
+	'$dblclick'?: (event: MouseEvent) => void
+	'$pointermove'?: (event: PointerEvent) => void
+	'$contextmenu'?: (event: PointerEvent) => void
 }
 
 export type CreateShadowRootOptions = {
