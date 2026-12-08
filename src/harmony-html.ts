@@ -81,6 +81,13 @@ export type CreateElementOptions = {
 	'$dblclick'?: (event: MouseEvent) => void
 	'$pointermove'?: (event: PointerEvent) => void
 	'$contextmenu'?: (event: PointerEvent) => void
+
+	'$keyup'?: (event: KeyboardEvent) => void
+	'$keydown'?: (event: KeyboardEvent) => void
+	'$beforeinput'?: (event: InputEvent) => void
+	'$input'?: (event: InputEvent) => void
+
+	'$change'?: (event: Event) => void
 }
 
 export type CreateShadowRootOptions = {

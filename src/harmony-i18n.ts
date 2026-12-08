@@ -97,7 +97,7 @@ export class I18n {
 	static #observerConfig = { childList: true, subtree: true, attributeFilter: ['i18n', 'data-i18n-json', 'data-i18n-values'] };
 	static #observer?: MutationObserver;
 	static #observed = new Set<HTMLElement | ShadowRoot>();
-	static #eventTarget = new EventTarget();
+	static readonly #eventTarget = new EventTarget();
 	static #missingKeys?: Set<string>;
 
 	static start(): void {

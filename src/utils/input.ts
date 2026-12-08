@@ -6,7 +6,7 @@ export interface CreateTextInputOptions {
 	placeholder?: string;
 	defaultValue?: string;
 	$input?: (event: InputEvent) => void,
-	$change?: (event: InputEvent) => void,
+	$change?: (event: Event) => void,
 }
 
 export interface CompoundInputElement extends CompoundElement {

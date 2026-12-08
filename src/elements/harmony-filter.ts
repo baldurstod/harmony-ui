@@ -6,7 +6,7 @@ import { createElement, defineElement, show } from '../harmony-html';
 import { injectGlobalCss } from '../utils/globalcss';
 import { HTMLHarmonyElement } from './harmony-element';
 import { defineHarmonyItem } from './harmony-item';
-import { defineHarmonySwitch, HarmonySwitchChange, HTMLHarmonySwitchElement } from './harmony-switch';
+import { defineHarmonySwitch, HTMLHarmonySwitchElement } from './harmony-switch';
 
 export type HarmonyFilterType = 'string' | 'number' | 'range' | 'list' | 'select' | 'custom';
 
@@ -247,7 +247,7 @@ export class HTMLHarmonyFilterElement extends HTMLHarmonyElement {
 							ternary: 1,
 						},
 						state: option.value,
-						$change: (event: CustomEvent<HarmonySwitchChange>) => handleChange(),
+						$change: () => handleChange(),
 					}) as HTMLHarmonySwitchElement);
 				}
 

@@ -167,6 +167,11 @@ export declare type CreateElementOptions = {
     '$dblclick'?: (event: MouseEvent) => void;
     '$pointermove'?: (event: PointerEvent) => void;
     '$contextmenu'?: (event: PointerEvent) => void;
+    '$keyup'?: (event: KeyboardEvent) => void;
+    '$keydown'?: (event: KeyboardEvent) => void;
+    '$beforeinput'?: (event: InputEvent) => void;
+    '$input'?: (event: InputEvent) => void;
+    '$change'?: (event: Event) => void;
 };
 
 export declare type CreateElementOptionValue = null | boolean | string | I18nDescriptor | EventListenerOrEventListenerObject | [] | Record<string, string>;
@@ -192,7 +197,7 @@ export declare interface CreateTextInputOptions {
     placeholder?: string;
     defaultValue?: string;
     $input?: (event: InputEvent) => void;
-    $change?: (event: InputEvent) => void;
+    $change?: (event: Event) => void;
 }
 
 export declare function defineElement(name: string, constructor: CustomElementConstructor, options?: ElementDefinitionOptions): void;
@@ -1182,6 +1187,8 @@ export declare type TreeItemOptions = {
     childs?: TreeItem[];
     userData?: unknown;
 };
+
+export declare function txtToSVGImageElement(svgContent: string): SVGImageElement | null;
 
 export declare function updateElement(element: HTMLElement | undefined, options: CreateElementOptions): HTMLElement | undefined;
 
