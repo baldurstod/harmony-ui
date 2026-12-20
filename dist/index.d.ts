@@ -1,5 +1,6 @@
 import { Color } from 'harmony-utils';
 import { MyEventTarget } from 'harmony-utils';
+import { PartialBy } from 'harmony-types';
 import { Radian } from 'harmony-types';
 
 export declare function AddAndProcessI18nElement(element: Element, descriptor: string | I18nDescriptor | null): void;
@@ -1095,8 +1096,6 @@ export declare type PanelRect = {
     width: PanelCoord;
     height: PanelCoord;
 };
-
-declare type PartialBy<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 
 /**
  * Wrapper around window.prompt(), but the message is an i18n key.
