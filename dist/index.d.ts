@@ -27,6 +27,13 @@ export declare interface CompoundInputElement extends CompoundElement {
     input: HTMLInputElement;
 }
 
+export declare type CreateAnchorElementOptions = CreateElementOptions & {
+    href?: string;
+    target?: string | '_self' | '_blank' | '_parent' | '_top' | '_unfencedTop';
+};
+
+export declare function createElement(tagName: 'a', options?: CreateAnchorElementOptions): HTMLAnchorElement;
+
 export declare function createElement(tagName: 'button', options?: CreateElementOptions): HTMLButtonElement;
 
 export declare function createElement(tagName: 'canvas', options?: CreateElementOptions): HTMLCanvasElement;

@@ -90,6 +90,11 @@ export type CreateElementOptions = {
 	'$change'?: (event: Event) => void
 }
 
+export type CreateAnchorElementOptions = CreateElementOptions & {
+	href?: string,
+	target?: string | '_self' | '_blank' | '_parent' | '_top' | '_unfencedTop',
+}
+
 export type CreateShadowRootOptions = {
 	clonable?: boolean;
 	customElementRegistry?: CustomElementRegistry;
@@ -102,6 +107,7 @@ export type CreateShadowRootOptions = {
 export type CreateElementOptionValue = null | boolean | string | I18nDescriptor | EventListenerOrEventListenerObject | [] | Record<string, string>;
 
 // Overloads for standard elements
+export function createElement(tagName: 'a', options?: CreateAnchorElementOptions): HTMLAnchorElement;
 export function createElement(tagName: 'button', options?: CreateElementOptions): HTMLButtonElement;
 export function createElement(tagName: 'canvas', options?: CreateElementOptions): HTMLCanvasElement;
 export function createElement(tagName: 'datalist', options?: CreateElementOptions): HTMLDataListElement;
